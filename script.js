@@ -4,39 +4,39 @@
    ============================================ */
 
 // ============================================
-// 1. CONFIG — Edit product data here
+// 1. CONFIG — Real Product Data
 // ============================================
 const featuredProducts = [
-    { name: 'The Classic', tag: 'STANDARD', desc: 'Cellulose · 0.88mm · Warm vintage tone', price: '$8', img: 'https://picsum.photos/seed/pick1/600/600' },
-    { name: 'The Edge', tag: 'BEVELED', desc: 'Ultex · 1.14mm · Fast attack, bright highs', price: '$12', img: 'https://picsum.photos/seed/pick2/600/600' },
-    { name: 'The Vault', tag: 'METAL CORE', desc: 'Carbon Steel · 2.0mm · Maximum punch', price: '$18', img: 'https://picsum.photos/seed/pick3/600/600' },
-    { name: 'The Glide', tag: 'COATED', desc: 'Teflon-coated Delrin · 1.0mm · Effortless', price: '$14', img: 'https://picsum.photos/seed/pick4/600/600' },
-    { name: 'The Signature', tag: 'CUSTOM', desc: 'Tortoiseshell Acetate · 1.2mm · Hand-cast', price: '$22', img: 'https://picsum.photos/seed/pick5/600/600' }
+    { name: 'Galaxy Z Flex', tag: 'FOLDABLE', desc: 'Foldable AMOLED · 5G', price: 'KSh 45,000', img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Duo Screen Pro', tag: 'LAPTOP', desc: 'Dual 16” OLED · 32GB RAM', price: 'KSh 85,000', img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'HydroBlaster X', tag: 'GAMING', desc: 'Electric Water Gun · 50m range', price: 'KSh 6,000', img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Nebula Beam', tag: 'CINEMA', desc: '4K Portable Projector', price: 'KSh 25,000', img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Skyhawk Drone', tag: 'OUTDOOR', desc: '8K Camera · 40min flight', price: 'KSh 55,000', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
 ];
 
 const shopProducts = [
-    { name: 'The Classic', desc: 'Cellulose · 0.88mm', price: 8, category: 'standard', badge: 'STANDARD', img: 'https://picsum.photos/seed/pick1/600/600' },
-    { name: 'The Edge', desc: 'Ultex · 1.14mm', price: 12, category: 'standard', badge: 'BEVELED', img: 'https://picsum.photos/seed/pick2/600/600' },
-    { name: 'The Vault', desc: 'Carbon Steel · 2.0mm', price: 18, category: 'standard', badge: 'METAL', img: 'https://picsum.photos/seed/pick3/600/600' },
-    { name: 'The Glide', desc: 'Teflon Delrin · 1.0mm', price: 14, category: 'standard', badge: 'COATED', img: 'https://picsum.photos/seed/pick4/600/600' },
-    { name: 'The Signature', desc: 'Tortoiseshell · 1.2mm', price: 22, category: 'custom', badge: 'CUSTOM', img: 'https://picsum.photos/seed/pick5/600/600' },
-    { name: 'Voltage Yellow', desc: 'Ultex · 0.73mm', price: 12, category: 'custom', badge: 'LIMITED', img: 'https://picsum.photos/seed/pick6/600/600' },
-    { name: 'Frost Edition', desc: 'Acrylic · 1.5mm', price: 16, category: 'custom', badge: 'FROST', img: 'https://picsum.photos/seed/pick7/600/600' },
-    { name: 'Magenta Drop', desc: 'Cellulose · 0.88mm', price: 10, category: 'artist', badge: 'ARTIST', img: 'https://picsum.photos/seed/pick8/600/600' },
-    { name: 'Voltage Pro', desc: 'Carbon Fiber · 1.2mm', price: 20, category: 'artist', badge: 'ARTIST', img: 'https://picsum.photos/seed/pick9/600/600' }
+    { name: 'Galaxy Z Flex', desc: 'Foldable AMOLED · 5G', price: 45000, category: 'phones', badge: 'NEW', img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'VisionAR Glasses', desc: 'Mixed Reality · 4K', price: 35000, category: 'phones', badge: 'FUTURE', img: 'https://images.unsplash.com/photo-1626387346567-6830f0f7c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Duo Screen Pro', desc: 'Dual 16” OLED · 32GB RAM', price: 85000, category: 'laptops', badge: 'PREMIUM', img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Stealth Book Air', desc: '13” Retina · 16GB RAM', price: 65000, category: 'laptops', badge: 'SLIM', img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'HydroBlaster X', desc: 'Electric Water Gun', price: 6000, category: 'fun', badge: 'GAMING', img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Nebula Beam', desc: '4K Portable Projector', price: 25000, category: 'home', badge: 'CINEMA', img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Skyhawk Drone', desc: '8K Camera Drone', price: 55000, category: 'fun', badge: 'OUTDOOR', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Aura Smart Hub', desc: 'AI Automation · Matter', price: 12000, category: 'home', badge: 'SMART', img: 'https://images.unsplash.com/photo-1558089687-f282ffcbc0d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+    { name: 'Zen Pod Buds', desc: 'Spatial Audio · ANC', price: 8500, category: 'phones', badge: 'AUDIO', img: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
 ];
 
 const faqData = [
-    { q: "What makes Plugged In Picks different from standard picks?", a: "We focus on the intersection of premium materials, precision beveling, and ergonomic design. Our picks are built to last and engineered for perfect tone." },
-    { q: "How long does shipping take?", a: "Standard shipping takes 3-5 business days globally. Express shipping (48hr) is available at checkout for an additional fee." },
-    { q: "Can I customize my own pick design?", a: "Absolutely. Use our customizer tool to select material, thickness, color, and even add custom engraving to make the pick truly yours." },
-    { q: "What is your return policy?", a: "We offer a 30-day no-questions-asked return policy on standard picks. Custom engraved picks are final sale unless there is a manufacturing defect." },
-    { q: "Are your materials sustainably sourced?", a: "Yes. We use ethically sourced buffalo horn and reclaimed exotic woods where possible. Our synthetics are produced in low-waste facilities." },
-    { q: "Do you offer artist endorsements?", a: "We do! If you are a touring or session musician, reach out via the Contact page with your portfolio for our artist program." }
+    { q: "Where is Plugged In Picks located?", a: "We are a premium online-only tech store operating out of Nairobi, Kenya. We deliver nationwide directly to your doorstep." },
+    { q: "How long does delivery take?", a: "Deliveries within Nairobi take 24-48 hours. Nationwide deliveries typically take 2-4 business days depending on your location." },
+    { q: "Are your products genuine?", a: "100% authentic. We source directly from authorized distributors and brand partners. Every device comes with a verifiable warranty." },
+    { q: "What payment methods do you accept?", a: "We accept M-Pesa, all major credit/debit cards, and bank transfers. Cash on delivery is also available within Nairobi." },
+    { q: "Do you offer tech support?", a: "Yes! Reach out to us via WhatsApp at +254112271833 for instant tech support, setup assistance, or product inquiries." },
+    { q: "What is your return policy?", a: "We offer a 7-day return window for unused, unopened items in their original packaging. Customized bundles are final sale unless defective." }
 ];
 
 // ============================================
-// 2. LOADER
+// 2. LOADER (Extended Duration)
 // ============================================
 (function initLoader() {
     const loader = document.getElementById('loader');
@@ -47,20 +47,20 @@ const faqData = [
     
     let current = 0;
     const interval = setInterval(() => {
-        current += Math.random() * 10 + 5;
+        current += Math.random() * 8 + 2; // Slower increment
         if (current >= 100) {
             current = 100;
             clearInterval(interval);
-            setTimeout(() => {
+            setTimeout(() => { // Extended delay before fade out
                 loader.classList.add('loaded');
                 document.documentElement.style.overflow = '';
                 triggerPageReveals(document.getElementById('page-home'));
                 startCountUp();
-            }, 400);
+            }, 800);
         }
         progress.style.width = current + '%';
         percent.textContent = Math.floor(current) + '%';
-    }, 100);
+    }, 120); // Slower interval
 })();
 
 // ============================================
@@ -101,7 +101,7 @@ const faqData = [
 })();
 
 // ============================================
-// 4. SPA ROUTER — Prevents overlapping transitions
+// 4. SPA ROUTER
 // ============================================
 function triggerPageReveals(pageElement) {
     const reveals = pageElement.querySelectorAll('[data-reveal], .section-eyebrow, .section-title, .section-desc');
@@ -120,11 +120,8 @@ function triggerPageReveals(pageElement) {
         if (!targetPage || targetPage.classList.contains('active')) return;
         
         const currentPage = document.querySelector('.page.active');
-        
-        // Fade out current
         currentPage.classList.add('fading-out');
         
-        // Wait for fade out to complete
         setTimeout(() => {
             currentPage.classList.remove('active', 'fading-out');
             targetPage.classList.add('active');
@@ -132,11 +129,10 @@ function triggerPageReveals(pageElement) {
             
             triggerPageReveals(targetPage);
             
-            // Close mobile menu if open
             document.getElementById('burger').classList.remove('active');
             document.getElementById('menuOverlay').classList.remove('active');
             document.body.classList.remove('scroll-locked');
-        }, 300); // Match half the transition time
+        }, 300);
     }
     
     navLinks.forEach(link => {
@@ -185,7 +181,6 @@ window.addEventListener('scroll', () => {
     const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
     progress.style.width = scrolled + '%';
     
-    // Back to top button
     const backToTop = document.getElementById('backToTop');
     if (window.scrollY > 500) backToTop.classList.add('visible');
     else backToTop.classList.remove('visible');
@@ -256,7 +251,7 @@ function startCountUp() {
     const container = document.getElementById('floatingBg');
     const count = 8;
     const shapes = [
-        '<path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" fill="COLOR"/>',
+        '<path d="M50 8 L 90 50 L 50 116 L 10 50 Z" fill="COLOR"/>',
         '<circle cx="50" cy="60" r="45" fill="COLOR"/>',
         '<rect x="15" y="15" width="70" height="90" rx="10" fill="COLOR"/>'
     ];
@@ -272,7 +267,7 @@ function startCountUp() {
         svg.style.animationDuration = (Math.random() * 10 + 15) + 's';
         
         const isAccent = Math.random() > 0.5;
-        const fill = isAccent ? 'rgba(0,217,255,0.08)' : 'rgba(255,140,66,0.06)';
+        const fill = isAccent ? 'rgba(0,85,255,0.08)' : 'rgba(255,204,0,0.06)';
         const shape = shapes[Math.floor(Math.random() * shapes.length)].replace('COLOR', fill);
         
         svg.innerHTML = shape;
@@ -281,7 +276,7 @@ function startCountUp() {
 })();
 
 // ============================================
-// 9. CAROUSEL — Using Real Images
+// 9. CAROUSEL
 // ============================================
 (function initCarousel() {
     const track = document.getElementById('carouselTrack');
@@ -369,26 +364,25 @@ function startCountUp() {
 })();
 
 // ============================================
-// 10. CUSTOMIZER
+// 10. CUSTOMIZER (BUNDLE BUILDER)
 // ============================================
 (function initCustomizer() {
     const state = {
-        material: 'ultex',
-        materialName: 'Ultex',
-        materialPrice: 12,
-        color1: '#00d9ff',
-        color2: '#003355',
-        thickness: 1.0,
+        material: 'phone',
+        materialName: 'Foldable Phone',
+        materialPrice: 45000,
+        color1: '#0055ff',
+        color2: '#0033cc',
+        thickness: 256,
         grip: 'Standard',
         engraving: ''
     };
     
     const materialData = {
-        ultex: { name: 'Ultex', price: 12 },
-        cellulose: { name: 'Cellulose', price: 8 },
-        horn: { name: 'Buffalo Horn', price: 18 },
-        carbon: { name: 'Carbon Fiber', price: 15 },
-        tortoise: { name: 'Tortoiseshell', price: 22 }
+        phone: { name: 'Foldable Phone', price: 45000, img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+        laptop: { name: 'Dual Screen Laptop', price: 85000, img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+        blaster: { name: 'Hydro Blaster', price: 6000, img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
+        projector: { name: 'Projector Light', price: 25000, img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
     };
     
     const materialSelect = document.getElementById('materialSelect');
@@ -412,6 +406,7 @@ function startCountUp() {
             materialOptions.querySelectorAll('.select-option').forEach(o => o.classList.remove('selected'));
             option.classList.add('selected');
             materialSelect.classList.remove('open');
+            document.getElementById('previewImg').src = data.img;
             updatePreview();
         });
     });
@@ -433,30 +428,29 @@ function startCountUp() {
     const sliderFill = document.getElementById('sliderFill');
     const sliderThumb = document.getElementById('sliderThumb');
     const thicknessValue = document.getElementById('thicknessValue');
+    const storageOptions = [128, 256, 512, 1024];
+    const storageLabels = ['128GB', '256GB', '512GB', '1TB'];
     
     let isDragging = false;
     
-    function setThickness(percent) {
-        const min = 0.5;
-        const max = 3.0;
-        const value = min + (percent / 100) * (max - min);
+    function setStorage(percent) {
+        const index = Math.round((percent / 100) * (storageOptions.length - 1));
+        const clampedPercent = (index / (storageOptions.length - 1)) * 100;
         
-        state.thickness = Math.round(value * 100) / 100;
-        
-        sliderFill.style.width = percent + '%';
-        sliderThumb.style.left = percent + '%';
-        thicknessValue.textContent = state.thickness.toFixed(1) + 'mm';
-        
+        state.thickness = storageOptions[index];
+        sliderFill.style.width = clampedPercent + '%';
+        sliderThumb.style.left = clampedPercent + '%';
+        thicknessValue.textContent = storageLabels[index];
         updatePreview();
     }
     
-    setThickness(20); // Initial 1.0mm
+    setStorage(33); // Initial 256GB
     
     function handleSliderMove(clientX) {
         const rect = sliderTrack.getBoundingClientRect();
         let percent = ((clientX - rect.left) / rect.width) * 100;
         percent = Math.max(0, Math.min(100, percent));
-        setThickness(percent);
+        setStorage(percent);
     }
     
     sliderTrack.addEventListener('mousedown', (e) => {
@@ -488,48 +482,46 @@ function startCountUp() {
     
     const engravingInput = document.getElementById('engravingInput');
     const engravingCounter = document.getElementById('engravingCounter');
-    const previewText = document.getElementById('previewText');
     
     engravingInput.addEventListener('input', (e) => {
         const value = e.target.value.toUpperCase();
         state.engraving = value;
-        engravingCounter.textContent = `${value.length}/12`;
-        previewText.textContent = value || 'YOUR TEXT';
+        engravingCounter.textContent = `${value.length}/20`;
     });
     
     function updatePreview() {
-        const gradient = document.getElementById('customPickGrad');
-        gradient.children[0].setAttribute('stop-color', state.color1);
-        gradient.children[1].setAttribute('stop-color', state.color2);
-        
         const basePrice = state.materialPrice;
-        const thicknessMultiplier = 1 + (state.thickness - 0.5) * 0.1;
-        const totalPrice = (basePrice * thicknessMultiplier).toFixed(2);
-        document.getElementById('previewPrice').textContent = `$${totalPrice}`;
+        const storageIndex = storageOptions.indexOf(state.thickness);
+        const storagePrice = state.materialPrice + (storageIndex * 5000);
+        const gripPrice = state.grip === 'Pro' ? 2000 : (state.grip === 'Ultimate' ? 5000 : 0);
+        const totalPrice = storagePrice + gripPrice;
         
+        document.getElementById('previewPrice').textContent = `KSh ${totalPrice.toLocaleString()}`;
         document.getElementById('previewSpec').textContent = 
-            `${state.materialName} · ${state.thickness.toFixed(1)}mm · ${state.grip}`;
+            `${state.materialName} · ${storageLabels[storageIndex]} · ${state.grip} Warranty`;
     }
     
     updatePreview();
     
     document.getElementById('customizeAddBtn').addEventListener('click', () => {
         const basePrice = state.materialPrice;
-        const totalPrice = (basePrice * (1 + (state.thickness - 0.5) * 0.1)).toFixed(2);
+        const storageIndex = storageOptions.indexOf(state.thickness);
+        const storagePrice = state.materialPrice + (storageIndex * 5000);
+        const gripPrice = state.grip === 'Pro' ? 2000 : (state.grip === 'Ultimate' ? 5000 : 0);
+        const totalPrice = storagePrice + gripPrice;
         
         addToCart({
-            name: 'Custom Pick',
-            spec: `${state.materialName} · ${state.thickness.toFixed(1)}mm · ${state.grip}`,
+            name: 'Custom Bundle',
+            spec: `${state.materialName} · ${storageLabels[storageIndex]} · ${state.grip}`,
             engraving: state.engraving || 'None',
-            price: parseFloat(totalPrice),
-            color1: state.color1,
-            color2: state.color2
+            price: totalPrice,
+            img: materialData[state.material].img
         });
     });
 })();
 
 // ============================================
-// 11. SHOP GRID — Using Real Images
+// 11. SHOP GRID
 // ============================================
 (function initShop() {
     const grid = document.getElementById('shopGrid');
@@ -553,8 +545,8 @@ function startCountUp() {
                         <h3 class="product-name">${product.name}</h3>
                         <p class="product-desc">${product.desc}</p>
                         <div class="product-footer">
-                            <span class="product-price">$${product.price}</span>
-                            <button class="product-add" data-cursor="hover" aria-label="Add ${product.name} to cart" data-product="${product.name}" data-price="${product.price}" data-desc="${product.desc}">
+                            <span class="product-price">KSh ${product.price.toLocaleString()}</span>
+                            <button class="product-add" data-cursor="hover" aria-label="Add ${product.name} to cart" data-product="${product.name}" data-price="${product.price}" data-desc="${product.desc}" data-img="${product.img}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                             </button>
                         </div>
@@ -569,8 +561,7 @@ function startCountUp() {
                         spec: addBtn.dataset.desc,
                         engraving: 'None',
                         price: parseFloat(addBtn.dataset.price),
-                        color1: '#00d9ff',
-                        color2: '#003355'
+                        img: addBtn.dataset.img
                     });
                 });
                 
@@ -653,43 +644,31 @@ function startCountUp() {
 })();
 
 // ============================================
-// 14. NEWSLETTER FORM
+// 14. CONTACT FORM
 // ============================================
-(function initNewsletter() {
-    const form = document.getElementById('newsletterForm');
-    const emailInput = document.getElementById('emailInput');
+(function initContactForm() {
+    const form = document.getElementById('contactForm');
+    if(!form) return;
     const submitBtn = document.getElementById('submitBtn');
-    const formMessage = document.getElementById('formMessage');
     
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = emailInput.value.trim();
-        
-        if (!email || !email.includes('@')) {
-            formMessage.textContent = 'Please enter a valid email address.';
-            formMessage.style.color = 'var(--accent-warm)';
-            formMessage.classList.add('show');
-            return;
-        }
         
         submitBtn.classList.add('loading');
         submitBtn.disabled = true;
-        formMessage.classList.remove('show');
         
         await new Promise(resolve => setTimeout(resolve, 1500));
         
         submitBtn.classList.remove('loading');
         submitBtn.classList.add('success');
         
-        formMessage.textContent = 'You\'re plugged in. Check your inbox.';
-        formMessage.style.color = 'var(--accent)';
-        formMessage.classList.add('show');
-        emailInput.value = '';
+        showToast("Message sent! We'll be in touch.");
+        
+        form.reset();
         
         setTimeout(() => {
             submitBtn.classList.remove('success');
             submitBtn.disabled = false;
-            formMessage.classList.remove('show');
         }, 3000);
     });
 })();
@@ -719,8 +698,8 @@ function updateCart() {
     cartCount.textContent = count > 0 ? count : '';
     
     if (count === 0) {
-        cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Time to find your frequency.</p>';
-        cartTotal.textContent = '$0.00';
+        cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Time to upgrade.</p>';
+        cartTotal.textContent = 'KSh 0';
         return;
     }
     
@@ -734,22 +713,14 @@ function updateCart() {
         el.className = 'cart-item';
         el.innerHTML = `
             <div class="cart-item-visual">
-                <svg viewBox="0 0 100 120" fill="none">
-                    <defs>
-                        <linearGradient id="cartGrad${i}" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="${item.color1}" stop-opacity="0.9"/>
-                            <stop offset="100%" stop-color="${item.color2}" stop-opacity="0.9"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M50 8 Q 85 8, 90 50 Q 88 95, 50 116 Q 12 95, 10 50 Q 15 8, 50 8 Z" fill="url(#cartGrad${i})"/>
-                </svg>
+                <img src="${item.img || 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80'}" alt="${item.name}">
             </div>
             <div class="cart-item-info">
                 <div class="cart-item-name">${item.name}</div>
                 <div class="cart-item-spec">${item.spec}</div>
-                ${item.engraving && item.engraving !== 'None' ? `<div class="cart-item-spec">Engraving: ${item.engraving}</div>` : ''}
+                ${item.engraving && item.engraving !== 'None' ? `<div class="cart-item-spec">Note: ${item.engraving}</div>` : ''}
                 <div class="cart-item-bottom">
-                    <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+                    <span class="cart-item-price">KSh ${item.price.toLocaleString()}</span>
                     <button class="cart-item-remove" data-cursor="hover" data-index="${i}">Remove</button>
                 </div>
             </div>
@@ -759,7 +730,7 @@ function updateCart() {
         cartItems.appendChild(el);
     });
     
-    cartTotal.textContent = `$${total.toFixed(2)}`;
+    cartTotal.textContent = `KSh ${total.toLocaleString()}`;
 }
 
 function showToast(message) {
@@ -800,10 +771,10 @@ function showToast(message) {
     
     document.getElementById('checkoutBtn').addEventListener('click', () => {
         if (cart.length === 0) {
-            showToast('Your cart is empty. Add a pick first!');
+            showToast('Your cart is empty. Add a device first!');
             return;
         }
-        showToast(`Checkout flow initiated: $${cart.reduce((s, i) => s + i.price, 0).toFixed(2)}`);
+        showToast(`Checkout initiated! Total: KSh ${cart.reduce((s, i) => s + i.price, 0).toLocaleString()}`);
     });
 })();
 
@@ -847,6 +818,6 @@ function showToast(message) {
 // ============================================
 // CONSOLE SIGNATURE
 // ============================================
-console.log('%cPLUGGED IN PICKS', 'font-size: 24px; font-weight: bold; background: linear-gradient(135deg, #00d9ff, #0099ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 8px;');
-console.log('%cEngineered beyond the ordinary — Dw33pY', 'color: #00d9ff; font-size: 12px;');
+console.log('%cPLUGGED IN PICKS', 'font-size: 24px; font-weight: bold; background: linear-gradient(135deg, #0055ff, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 8px;');
+console.log('%cEngineered for the future — Dw33pY', 'color: #ffcc00; font-size: 12px;');
 console.log('%chttps://dw33py.netlify.app', 'color: #6b7a99; font-size: 11px;');
