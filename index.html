@@ -1,0 +1,730 @@
+<!-- ============================================
+     FILE: index.html
+     PROJECT: Plugged In Picks — Premium Guitar Picks
+     STRUCTURE: SPA with routed pages
+     ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ====== SEO META TAGS ====== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plugged In Picks — Premium Guitar Picks Engineered for Tone</title>
+    <meta name="description" content="Plugged In Picks crafts premium guitar picks engineered for tone, grip, and feel. Design your signature pick from exotic materials.">
+    <meta name="keywords" content="guitar picks, custom guitar picks, premium plectrums, guitar accessories, custom picks, music gear">
+    <meta name="author" content="Plugged In Picks">
+    <meta name="theme-color" content="#050810">
+    
+    <!-- ====== OPEN GRAPH / FACEBOOK ====== -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pluggedinpicks.com/">
+    <meta property="og:title" content="Plugged In Picks — Premium Guitar Picks">
+    <meta property="og:description" content="Crafted for tone. Engineered for feel. Design your signature pick.">
+    <meta property="og:image" content="https://picsum.photos/seed/picksog/1200/630">
+    
+    <!-- ====== TWITTER CARD ====== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plugged In Picks — Premium Guitar Picks">
+    <meta name="twitter:description" content="Crafted for tone. Engineered for feel. Design your signature pick.">
+    <meta name="twitter:image" content="https://picsum.photos/seed/pickstw/1200/630">
+    
+    <link rel="canonical" href="https://pluggedinpicks.com/">
+    
+    <!-- ====== SCHEMA MARKUP ====== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Plugged In Picks",
+        "description": "Premium guitar picks engineered for tone, grip, and feel.",
+        "url": "https://pluggedinpicks.com",
+        "image": "https://picsum.photos/seed/picksog/1200/630",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Austin",
+            "addressRegion": "TX",
+            "addressCountry": "US"
+        }
+    }
+    </script>
+    
+    <!-- ====== FONTS — Syncopate (display) + Space Grotesk (body) ====== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================
+     LOADER — Cinematic intro, scroll-locked
+     ============================================ -->
+<div class="loader" id="loader">
+    <div class="loader-glow"></div>
+    <div class="loader-content">
+        <div class="loader-brand">
+            <span class="loader-letter">P</span>
+            <span class="loader-letter">L</span>
+            <span class="loader-letter">U</span>
+            <span class="loader-letter">G</span>
+            <span class="loader-letter">G</span>
+            <span class="loader-letter">E</span>
+            <span class="loader-letter">D</span>
+        </div>
+        <div class="loader-sub">INITIALIZING SIGNAL</div>
+        <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+</div>
+
+<!-- ============================================
+     CUSTOM CURSOR — Glow dot + trailing ring
+     ============================================ -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ============================================
+     SCROLL PROGRESS BAR
+     ============================================ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============================================
+     FLOATING BACKGROUND
+     ============================================ -->
+<div class="floating-bg" id="floatingBg" aria-hidden="true"></div>
+
+<!-- ============================================
+     MESH GRADIENT OVERLAY
+     ============================================ -->
+<div class="mesh-overlay" id="meshOverlay" aria-hidden="true"></div>
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <!-- ====== LOGO — Lightning Bolt ====== -->
+        <a href="#" data-page="home" class="nav-logo" data-cursor="hover">
+            <svg width="24" height="32" viewBox="0 0 100 120" fill="none">
+                <path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" stroke="url(#logoGrad)" stroke-width="6" stroke-linejoin="round" fill="none"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#00d9ff"/>
+                        <stop offset="100%" stop-color="#0099ff"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>PLUGGED<span class="nav-logo-accent">IN</span></span>
+        </a>
+        
+        <!-- ====== DESKTOP LINKS ====== -->
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" data-cursor="hover">Home</a></li>
+            <li><a href="#" data-page="shop" data-cursor="hover">Shop</a></li>
+            <li><a href="#" data-page="about" data-cursor="hover">About</a></li>
+            <li><a href="#" data-page="faq" data-cursor="hover">FAQ</a></li>
+            <li><a href="#" data-page="contact" data-cursor="hover">Contact</a></li>
+        </ul>
+        
+        <!-- ====== CART BUTTON ====== -->
+        <button class="nav-cart" id="cartBtn" data-cursor="hover" aria-label="Open cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+        
+        <!-- ====== BURGER ====== -->
+        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+            <span class="burger-line line-1"></span>
+            <span class="burger-line line-2"></span>
+            <span class="burger-line line-3"></span>
+            <span class="burger-glow"></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ============================================
+     MOBILE MENU OVERLAY
+     ============================================ -->
+<div class="menu-overlay" id="menuOverlay">
+    <div class="menu-bg"></div>
+    <nav class="menu-nav">
+        <a href="#" data-page="home" class="menu-link" data-cursor="hover">
+            <span class="menu-num">01</span>
+            <span class="menu-text">Home</span>
+            <span class="menu-arrow">→</span>
+        </a>
+        <a href="#" data-page="shop" class="menu-link" data-cursor="hover">
+            <span class="menu-num">02</span>
+            <span class="menu-text">Shop</span>
+            <span class="menu-arrow">→</span>
+        </a>
+        <a href="#" data-page="about" class="menu-link" data-cursor="hover">
+            <span class="menu-num">03</span>
+            <span class="menu-text">About</span>
+            <span class="menu-arrow">→</span>
+        </a>
+        <a href="#" data-page="faq" class="menu-link" data-cursor="hover">
+            <span class="menu-num">04</span>
+            <span class="menu-text">FAQ</span>
+            <span class="menu-arrow">→</span>
+        </a>
+        <a href="#" data-page="contact" class="menu-link" data-cursor="hover">
+            <span class="menu-num">05</span>
+            <span class="menu-text">Contact</span>
+            <span class="menu-arrow">→</span>
+        </a>
+    </nav>
+    <div class="menu-footer">
+        <div class="menu-socials">
+            <a href="#" data-cursor="hover">Instagram</a>
+            <a href="#" data-cursor="hover">YouTube</a>
+            <a href="#" data-cursor="hover">TikTok</a>
+        </div>
+        <p class="menu-tag">Austin, TX · Ships Worldwide</p>
+    </div>
+</div>
+
+<!-- ============================================
+     SPA APP CONTAINER
+     ============================================ -->
+<main id="app">
+
+    <!-- ============================================
+         PAGE: HOME
+         ============================================ -->
+    <div class="page active" id="page-home">
+        
+        <!-- ====== HERO SECTION ====== -->
+        <section class="hero" id="home">
+            <div class="hero-bg" data-parallax="0.2">
+                <div class="hero-glow hero-glow-1"></div>
+                <div class="hero-glow hero-glow-2"></div>
+            </div>
+            
+            <div class="hero-floats" data-parallax="0.5">
+                <div class="hero-float hero-float-1">
+                    <svg viewBox="0 0 100 120"><path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" fill="rgba(0,217,255,0.15)"/></svg>
+                </div>
+                <div class="hero-float hero-float-2">
+                    <svg viewBox="0 0 100 120"><path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" fill="rgba(255,140,66,0.12)"/></svg>
+                </div>
+                <div class="hero-float hero-float-3">
+                    <svg viewBox="0 0 100 120"><path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" fill="rgba(0,217,255,0.08)"/></svg>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-tag" data-reveal>
+                    <span class="hero-tag-dot"></span>
+                    <span>New Drop · Volume Seven</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="hero-line" data-reveal-line>Find your</span>
+                    <span class="hero-line hero-line-accent" data-reveal-line>
+                        <span class="hero-glow-text">frequency</span>
+                    </span>
+                </h1>
+                
+                <p class="hero-sub" data-reveal>
+                    Premium guitar picks engineered for tone, grip, and longevity. 
+                    Precision-cut from exotic materials and tested by hand — 
+                    because the space between you and your strings matters.
+                </p>
+                
+                <div class="hero-actions" data-reveal>
+                    <button class="btn btn-primary" data-page="shop" data-cursor="hover" data-magnetic>
+                        <span>Shop Collection</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <button class="btn btn-ghost" data-page="about" data-cursor="hover" data-magnetic>
+                        <span>Our Story</span>
+                    </button>
+                </div>
+                
+                <div class="hero-stats" data-reveal>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="120000">0</span>
+                        <span class="hero-stat-label">Picks Shipped</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="48" data-suffix="hr">0</span>
+                        <span class="hero-stat-label">Custom Turnaround</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-num" data-count="99" data-suffix="%">0</span>
+                        <span class="hero-stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual" data-parallax="0.15">
+                <div class="hero-pick-shadow"></div>
+                <svg class="hero-pick" viewBox="0 0 200 240" fill="none">
+                    <defs>
+                        <linearGradient id="pickGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00d9ff" stop-opacity="0.9"/>
+                            <stop offset="50%" stop-color="#0099ff" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#003355" stop-opacity="0.9"/>
+                        </linearGradient>
+                        <filter id="pickGlow">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+                    <path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="url(#pickGrad)" filter="url(#pickGlow)"/>
+                    <path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="rgba(255,255,255,0.15)"/>
+                </svg>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span>SCROLL</span>
+                <div class="scroll-line"></div>
+            </div>
+            
+            <div class="hero-curve">
+                <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                    <path d="M0 50 Q 360 0, 720 50 T 1440 50 L 1440 100 L 0 100 Z" fill="var(--bg-deep)"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====== FEATURED CAROUSEL ====== -->
+        <section class="featured" id="featured">
+            <div class="section-head">
+                <span class="section-eyebrow" data-reveal>// FEATURED DROPS</span>
+                <h2 class="section-title" data-reveal>
+                    Volume Seven<br>
+                    <span class="title-outline">Signature Series</span>
+                </h2>
+            </div>
+            <div class="carousel-wrap">
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button class="carousel-btn carousel-prev" id="carouselPrev" data-cursor="hover" aria-label="Previous">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <button class="carousel-btn carousel-next" id="carouselNext" data-cursor="hover" aria-label="Next">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- ====== MATERIALS BENTO ====== -->
+        <section class="materials" id="categories">
+            <div class="section-blend-top"></div>
+            <div class="section-head section-head-split">
+                <div>
+                    <span class="section-eyebrow" data-reveal>// MATERIALS</span>
+                    <h2 class="section-title" data-reveal>
+                        Sourced from<br>
+                        <span class="title-gradient">the planet</span>
+                    </h2>
+                </div>
+                <p class="section-desc" data-reveal>
+                    Every material changes your tone. We test density, flexibility, and attack to give you picks that sound as good as they look.
+                </p>
+            </div>
+            <div class="bento-grid">
+                <article class="bento-card bento-large" data-reveal data-cursor="hover" data-page="shop">
+                    <div class="bento-bg" style="background: radial-gradient(circle at 30% 40%, rgba(0,217,255,0.3), transparent 70%), linear-gradient(135deg, #0a1024, #131a3a);"></div>
+                    <div class="bento-content">
+                        <span class="bento-tag">SIGNATURE</span>
+                        <h3>Ultex</h3>
+                        <p>Engineering-grade polymer with glass-like clarity and bell-like highs.</p>
+                        <div class="bento-stats"><span>1.5mm</span><span>·</span><span>Density 1.4</span></div>
+                    </div>
+                    <svg class="bento-pick" viewBox="0 0 100 120"><path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="rgba(0,217,255,0.2)"/></svg>
+                </article>
+                <article class="bento-card bento-medium" data-reveal data-cursor="hover" data-page="shop">
+                    <div class="bento-bg" style="background: linear-gradient(135deg, #1a1208, #2a1a0a);"></div>
+                    <div class="bento-content">
+                        <span class="bento-tag">WARM</span>
+                        <h3>Buffalo Horn</h3>
+                        <p>Organic warmth with vintage feel.</p>
+                    </div>
+                    <svg class="bento-pick" viewBox="0 0 100 120"><path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="rgba(255,140,66,0.25)"/></svg>
+                </article>
+                <article class="bento-card bento-small" data-reveal data-cursor="hover" data-page="shop">
+                    <div class="bento-bg" style="background: linear-gradient(135deg, #0a1a14, #0a2418);"></div>
+                    <div class="bento-content">
+                        <span class="bento-tag">BRIGHT</span>
+                        <h3>Cellulose</h3>
+                        <p>Classic tone.</p>
+                    </div>
+                </article>
+                <article class="bento-card bento-small" data-reveal data-cursor="hover" data-page="shop">
+                    <div class="bento-bg" style="background: linear-gradient(135deg, #1a0a14, #2a0a18);"></div>
+                    <div class="bento-content">
+                        <span class="bento-tag">DARK</span>
+                        <h3>Carbon Fiber</h3>
+                        <p>Maximum attack.</p>
+                    </div>
+                </article>
+                <article class="bento-card bento-medium" data-reveal data-cursor="hover" data-page="shop">
+                    <div class="bento-bg" style="background: radial-gradient(circle at 70% 30%, rgba(255,140,66,0.3), transparent 70%), linear-gradient(135deg, #0a1024, #1a1230);"></div>
+                    <div class="bento-content">
+                        <span class="bento-tag">RARE</span>
+                        <h3>Tortoiseshell</h3>
+                        <p>Hand-cast acetate with the tone vintage players chase for decades.</p>
+                    </div>
+                    <svg class="bento-pick" viewBox="0 0 100 120"><path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="rgba(255,140,66,0.2)"/></svg>
+                </article>
+            </div>
+            <div class="section-blend-bottom"></div>
+        </section>
+
+        <!-- ====== CUSTOMIZER ====== -->
+        <section class="customizer" id="customizer">
+            <div class="section-head">
+                <span class="section-eyebrow" data-reveal>// CUSTOMIZER</span>
+                <h2 class="section-title" data-reveal>
+                    Build your<br>
+                    <span class="title-gradient">signature pick</span>
+                </h2>
+            </div>
+            <div class="customizer-layout">
+                <div class="customizer-preview" data-reveal>
+                    <div class="preview-glow"></div>
+                    <svg class="preview-pick" viewBox="0 0 200 240" id="previewPick">
+                        <defs>
+                            <linearGradient id="customPickGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#00d9ff" stop-opacity="0.9"/>
+                                <stop offset="100%" stop-color="#003355" stop-opacity="0.9"/>
+                            </linearGradient>
+                            <filter id="customGlow">
+                                <feGaussianBlur stdDeviation="6" result="blur"/>
+                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="url(#customPickGrad)" filter="url(#customGlow)" id="previewPath"/>
+                        <path d="M100 10 Q 175 10, 185 100 Q 183 190, 100 230 Q 17 190, 15 100 Q 25 10, 100 10 Z" fill="rgba(255,255,255,0.15)" id="previewHighlight"/>
+                        <text x="100" y="120" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Syncopate" font-size="12" font-weight="700" id="previewText">YOUR TEXT</text>
+                    </svg>
+                    <div class="preview-info">
+                        <span class="preview-price" id="previewPrice">$12.00</span>
+                        <span class="preview-spec" id="previewSpec">Ultex · 1.0mm · Standard</span>
+                    </div>
+                </div>
+                <div class="customizer-controls" data-reveal>
+                    <div class="control-group">
+                        <label class="control-label">Material</label>
+                        <div class="custom-select" id="materialSelect" data-cursor="hover">
+                            <button class="select-trigger" id="materialTrigger" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="select-value">Ultex</span>
+                                <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                            <ul class="select-options" id="materialOptions" role="listbox">
+                                <li class="select-option selected" data-value="ultex" data-price="12" data-cursor="hover">Ultex <span class="option-meta">+ $12</span></li>
+                                <li class="select-option" data-value="cellulose" data-price="8" data-cursor="hover">Cellulose <span class="option-meta">+ $8</span></li>
+                                <li class="select-option" data-value="horn" data-price="18" data-cursor="hover">Buffalo Horn <span class="option-meta">+ $18</span></li>
+                                <li class="select-option" data-value="carbon" data-price="15" data-cursor="hover">Carbon Fiber <span class="option-meta">+ $15</span></li>
+                                <li class="select-option" data-value="tortoise" data-price="22" data-cursor="hover">Tortoiseshell <span class="option-meta">+ $22</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Color</label>
+                        <div class="color-swatches" id="colorSwatches">
+                            <button class="swatch active" data-color="#00d9ff" data-color2="#003355" data-cursor="hover" aria-label="Electric Blue" style="--swatch: linear-gradient(135deg, #00d9ff, #003355);"></button>
+                            <button class="swatch" data-color="#ff8c42" data-color2="#5a2810" data-cursor="hover" aria-label="Amber Glow" style="--swatch: linear-gradient(135deg, #ff8c42, #5a2810);"></button>
+                            <button class="swatch" data-color="#00ff99" data-color2="#004422" data-cursor="hover" aria-label="Toxic Green" style="--swatch: linear-gradient(135deg, #00ff99, #004422);"></button>
+                            <button class="swatch" data-color="#ff0080" data-color2="#440022" data-cursor="hover" aria-label="Magenta" style="--swatch: linear-gradient(135deg, #ff0080, #440022);"></button>
+                            <button class="swatch" data-color="#fffa00" data-color2="#444400" data-cursor="hover" aria-label="Voltage Yellow" style="--swatch: linear-gradient(135deg, #fffa00, #444400);"></button>
+                            <button class="swatch" data-color="#e8eeff" data-color2="#6b7a99" data-cursor="hover" aria-label="Frost" style="--swatch: linear-gradient(135deg, #e8eeff, #6b7a99);"></button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Thickness <span class="control-value" id="thicknessValue">1.0mm</span></label>
+                        <div class="custom-slider" id="thicknessSlider">
+                            <div class="slider-track">
+                                <div class="slider-fill" id="sliderFill"></div>
+                                <div class="slider-thumb" id="sliderThumb"></div>
+                            </div>
+                            <div class="slider-labels"><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span><span>3.0</span></div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Grip Pattern</label>
+                        <div class="grip-options" id="gripOptions">
+                            <button class="grip-option active" data-grip="Standard" data-cursor="hover">
+                                <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                                <span>Standard</span>
+                            </button>
+                            <button class="grip-option" data-grip="Pro" data-cursor="hover">
+                                <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
+                                <span>Grip Pro</span>
+                            </button>
+                            <button class="grip-option" data-grip="Beveled" data-cursor="hover">
+                                <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 20 L30 20 M20 10 L20 30" stroke="currentColor" stroke-width="1.5"/></svg>
+                                <span>Beveled</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="engravingInput">Engraving <span class="control-hint">(optional)</span></label>
+                        <div class="custom-input-wrap">
+                            <input type="text" id="engravingInput" class="custom-input" placeholder="YOUR TEXT" maxlength="12" data-cursor="hover">
+                            <span class="input-counter" id="engravingCounter">0/12</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="customizeAddBtn" data-cursor="hover" data-magnetic>
+                        <span>Add to Cart</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================
+         PAGE: SHOP
+         ============================================ -->
+    <div class="page" id="page-shop">
+        <section class="shop" id="shop">
+            <div class="shop-blend"></div>
+            <div class="section-head section-head-split">
+                <div>
+                    <span class="section-eyebrow" data-reveal>// SHOP ALL</span>
+                    <h2 class="section-title" data-reveal>The full <br><span class="title-gradient">collection</span></h2>
+                </div>
+                <div class="shop-filters" id="shopFilters">
+                    <button class="filter-tab active" data-filter="all" data-cursor="hover">All</button>
+                    <button class="filter-tab" data-filter="standard" data-cursor="hover">Standard</button>
+                    <button class="filter-tab" data-filter="custom" data-cursor="hover">Custom</button>
+                    <button class="filter-tab" data-filter="artist" data-cursor="hover">Artist</button>
+                </div>
+            </div>
+            <div class="shop-grid" id="shopGrid"></div>
+        </section>
+    </div>
+
+    <!-- ============================================
+         PAGE: ABOUT
+         ============================================ -->
+    <div class="page" id="page-about">
+        <section class="process" id="about">
+            <div class="section-head">
+                <span class="section-eyebrow" data-reveal>// OUR MISSION</span>
+                <h2 class="section-title" data-reveal>
+                    Engineering<br>
+                    <span class="title-gradient">perfection</span>
+                </h2>
+            </div>
+            <div class="process-timeline">
+                <svg class="process-line" viewBox="0 0 4 800" preserveAspectRatio="none">
+                    <path d="M2 0 L2 800" stroke="rgba(0,217,255,0.15)" stroke-width="2"/>
+                    <path d="M2 0 L2 800" stroke="var(--accent)" stroke-width="2" id="processLine" pathLength="100"/>
+                </svg>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h3>Source</h3>
+                        <p>We hand-select premium material stock from suppliers who've earned our trust over decades — not the cheapest, always the best.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h3>Cut</h3>
+                        <p>Each pick is laser-cut to within 0.05mm tolerance. The edge geometry is what gives you attack — we obsess over it.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h3>Bevel</h3>
+                        <p>Hand-finished bevels on every pick. This is where mass-produced picks fail — and where ours come alive.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <h3>Engrave</h3>
+                        <p>Your custom text or design is precision-etched into the surface. No peeling, no fading — permanent.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">05</div>
+                    <div class="step-content">
+                        <h3>Test</h3>
+                        <p>Every pick is played before it ships. We're not shipping you anything we wouldn't use ourselves.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-reveal>
+                    <div class="step-num">06</div>
+                    <div class="step-content">
+                        <h3>Ship</h3>
+                        <p>Packaged in a reusable tin. Shipped worldwide within 48 hours of your order.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================
+         PAGE: FAQ
+         ============================================ -->
+    <div class="page" id="page-faq">
+        <section class="faq" id="faq">
+            <div class="section-head">
+                <span class="section-eyebrow" data-reveal>// SUPPORT</span>
+                <h2 class="section-title" data-reveal>
+                    Frequently asked<br>
+                    <span class="title-outline">questions</span>
+                </h2>
+            </div>
+            <div class="faq-list" id="faqList"></div>
+        </section>
+    </div>
+
+    <!-- ============================================
+         PAGE: CONTACT
+         ============================================ -->
+    <div class="page" id="page-contact">
+        <section class="newsletter" id="contact">
+            <div class="newsletter-glow"></div>
+            <div class="newsletter-content">
+                <span class="section-eyebrow" data-reveal>// STAY CONNECTED</span>
+                <h2 class="newsletter-title" data-reveal>
+                    Join the<br>
+                    <span class="title-gradient">revolution.</span>
+                </h2>
+                <p class="newsletter-desc" data-reveal>
+                    Be the first to know about limited drops, new materials, and exclusive artist features. No spam, just signal.
+                </p>
+                <form class="newsletter-form" id="newsletterForm" data-reveal>
+                    <div class="form-input-wrap">
+                        <input type="email" class="form-input" id="emailInput" placeholder="your@email.com" required data-cursor="hover" aria-label="Email address">
+                        <button type="submit" class="form-submit" id="submitBtn" data-cursor="hover" data-magnetic>
+                            <span class="submit-text">Subscribe</span>
+                            <span class="submit-loader"></span>
+                            <span class="submit-success">✓</span>
+                        </button>
+                    </div>
+                    <p class="form-message" id="formMessage"></p>
+                </form>
+                <div class="newsletter-trust" data-reveal>
+                    <span>Unsubscribe anytime.</span>
+                    <span class="trust-dot"></span>
+                    <span>15,000+ subscribers</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</main> <!-- End SPA App -->
+
+<!-- ============================================
+     BACK TO TOP BUTTON
+     ============================================ -->
+<button class="back-to-top" id="backToTop" data-cursor="hover" aria-label="Back to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- ============================================
+     TOAST NOTIFICATION (My UX Suggestion)
+     ============================================ -->
+<div class="toast" id="toast">
+    <div class="toast-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-9"/></svg>
+    </div>
+    <div class="toast-content">
+        <span class="toast-title">Added to Cart</span>
+        <span class="toast-desc" id="toastDesc">Item successfully added</span>
+    </div>
+</div>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="#" data-page="home" class="footer-logo" data-cursor="hover">
+                <svg width="24" height="32" viewBox="0 0 100 120" fill="none">
+                    <path d="M60 5 L 20 70 L 45 70 L 35 115 L 80 50 L 55 50 Z" stroke="url(#footerLogo)" stroke-width="6" stroke-linejoin="round" fill="none"/>
+                    <defs>
+                        <linearGradient id="footerLogo" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00d9ff"/>
+                            <stop offset="100%" stop-color="#0099ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>PLUGGED<span class="footer-logo-accent">IN</span></span>
+            </a>
+            <p class="footer-tag">Premium guitar picks engineered for tone, grip, and feel. Hand-finished in Austin, TX.</p>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#" data-page="shop" data-cursor="hover">All Picks</a>
+                <a href="#" data-page="shop" data-cursor="hover">Standard</a>
+                <a href="#" data-page="shop" data-cursor="hover">Custom</a>
+                <a href="#" data-page="shop" data-cursor="hover">Artist Series</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#" data-page="about" data-cursor="hover">Our Story</a>
+                <a href="#" data-page="faq" data-cursor="hover">Support</a>
+                <a href="#" data-page="contact" data-cursor="hover">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="#" data-cursor="hover">Instagram</a>
+                <a href="#" data-cursor="hover">YouTube</a>
+                <a href="#" data-cursor="hover">TikTok</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Plugged In Picks. All rights reserved.</p>
+        <a href="https://dw33py.netlify.app" class="footer-signature" target="_blank" rel="noopener" data-cursor="hover">
+            <span class="signature-line"></span>
+            <span class="signature-text">Engineered beyond the ordinary — Dw33pY</span>
+            <span class="signature-line"></span>
+        </a>
+        <div class="footer-legal">
+            <a href="#" data-cursor="hover">Privacy</a>
+            <a href="#" data-cursor="hover">Terms</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================
+     CART DRAWER
+     ============================================ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close" id="cartClose" data-cursor="hover" aria-label="Close cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Your cart is empty.<br>Time to find your frequency.</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="checkoutBtn" data-cursor="hover" data-magnetic>
+            <span>Checkout</span>
+        </button>
+    </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
