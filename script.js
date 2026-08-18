@@ -4,39 +4,94 @@
    ============================================ */
 
 // ============================================
-// 1. CONFIG — Real Product Data
+// 1. CONFIG — Real Product Data with Specs
 // ============================================
 const featuredProducts = [
-    { name: 'Galaxy Z Flex', tag: 'FOLDABLE', desc: 'Foldable AMOLED · 5G', price: 'KSh 45,000', img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Duo Screen Pro', tag: 'LAPTOP', desc: 'Dual 16” OLED · 32GB RAM', price: 'KSh 85,000', img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'HydroBlaster X', tag: 'GAMING', desc: 'Electric Water Gun · 50m range', price: 'KSh 6,000', img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Nebula Beam', tag: 'CINEMA', desc: '4K Portable Projector', price: 'KSh 25,000', img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Skyhawk Drone', tag: 'OUTDOOR', desc: '8K Camera · 40min flight', price: 'KSh 55,000', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
+    { 
+        name: 'Galaxy Z Fold 5', 
+        tag: 'FOLDABLE', 
+        desc: 'Foldable Dynamic AMOLED · 5G', 
+        price: 185000, 
+        img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        specs: { "Display": "7.6\" Dynamic AMOLED", "RAM": "12GB", "Storage": "256GB", "Battery": "4400mAh" }
+    },
+    { 
+        name: 'ASUS Zenbook Duo', 
+        tag: 'LAPTOP', 
+        desc: 'Dual 14” OLED · 32GB RAM', 
+        price: 250000, 
+        img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        specs: { "Display": "2x 14\" OLED", "Processor": "Intel Core Ultra 9", "RAM": "32GB", "Storage": "1TB SSD" }
+    },
+    { 
+        name: 'Spyra Blaster Pro', 
+        tag: 'GAMING', 
+        desc: 'Electric Water Gun · 50m range', 
+        price: 15000, 
+        img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        specs: { "Range": "50 meters", "Capacity": "750ml", "Charge": "USB-C", "Tactical": "Yes" }
+    },
+    { 
+        name: 'XGIMI Halo+ Projector', 
+        tag: 'CINEMA', 
+        desc: '4K Portable Projector', 
+        price: 85000, 
+        img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        specs: { "Resolution": "4K UHD", "Brightness": "900 ANSI Lumens", "Speaker": "Dolby Audio", "Battery": "3 hours" }
+    },
+    { 
+        name: 'DJI Mini 4 Pro', 
+        tag: 'OUTDOOR', 
+        desc: '8K Camera · 40min flight', 
+        price: 135000, 
+        img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+        specs: { "Camera": "8K HDR", "Weight": "249g", "Flight Time": "40 min", "Range": "20km" }
+    }
 ];
 
 const shopProducts = [
-    { name: 'Galaxy Z Flex', desc: 'Foldable AMOLED · 5G', price: 45000, category: 'phones', badge: 'NEW', img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'VisionAR Glasses', desc: 'Mixed Reality · 4K', price: 35000, category: 'phones', badge: 'FUTURE', img: 'https://images.unsplash.com/photo-1626387346567-6830f0f7c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Duo Screen Pro', desc: 'Dual 16” OLED · 32GB RAM', price: 85000, category: 'laptops', badge: 'PREMIUM', img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Stealth Book Air', desc: '13” Retina · 16GB RAM', price: 65000, category: 'laptops', badge: 'SLIM', img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'HydroBlaster X', desc: 'Electric Water Gun', price: 6000, category: 'fun', badge: 'GAMING', img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Nebula Beam', desc: '4K Portable Projector', price: 25000, category: 'home', badge: 'CINEMA', img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Skyhawk Drone', desc: '8K Camera Drone', price: 55000, category: 'fun', badge: 'OUTDOOR', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Aura Smart Hub', desc: 'AI Automation · Matter', price: 12000, category: 'home', badge: 'SMART', img: 'https://images.unsplash.com/photo-1558089687-f282ffcbc0d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' },
-    { name: 'Zen Pod Buds', desc: 'Spatial Audio · ANC', price: 8500, category: 'phones', badge: 'AUDIO', img: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80' }
+    { name: 'Galaxy Z Fold 5', desc: 'Foldable AMOLED · 5G', price: 185000, category: 'phones', badge: 'NEW', img: 'https://images.unsplash.com/photo-1610792516775-01de03eae630?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Display": "7.6\" Dynamic AMOLED", "RAM": "12GB", "Storage": "256GB", "Battery": "4400mAh" } },
+    { name: 'Apple Vision Pro', desc: 'Mixed Reality · 4K', price: 350000, category: 'phones', badge: 'FUTURE', img: 'https://images.unsplash.com/photo-1626387346567-6830b9c8f0b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Display": "23M pixels", "Chip": "Apple M2", "OS": "visionOS", "Sensors": "12 cameras" } },
+    { name: 'ASUS Zenbook Duo', desc: 'Dual 14” OLED · 32GB RAM', price: 250000, category: 'laptops', badge: 'PREMIUM', img: 'https://images.unsplash.com/photo-1625948515291-69613efd103f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Display": "2x 14\" OLED", "Processor": "Intel Core Ultra 9", "RAM": "32GB", "Storage": "1TB SSD" } },
+    { name: 'MacBook Air M3', desc: '13” Retina · 16GB RAM', price: 165000, category: 'laptops', badge: 'SLIM', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Display": "13.6\" Retina", "Chip": "Apple M3", "RAM": "16GB", "Storage": "512GB SSD" } },
+    { name: 'Spyra Blaster Pro', desc: 'Electric Water Gun', price: 15000, category: 'fun', badge: 'GAMING', img: 'https://images.unsplash.com/photo-1593305841991-05c2bf1c4f80?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Range": "50 meters", "Capacity": "750ml", "Charge": "USB-C", "Tactical": "Yes" } },
+    { name: 'XGIMI Halo+ Projector', desc: '4K Portable Projector', price: 85000, category: 'home', badge: 'CINEMA', img: 'https://images.unsplash.com/photo-1626379953822-baec19c3accd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Resolution": "4K UHD", "Brightness": "900 ANSI Lumens", "Speaker": "Dolby Audio", "Battery": "3 hours" } },
+    { name: 'DJI Mini 4 Pro', desc: '8K Camera Drone', price: 135000, category: 'fun', badge: 'OUTDOOR', img: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Camera": "8K HDR", "Weight": "249g", "Flight Time": "40 min", "Range": "20km" } },
+    { name: 'Amazon Echo Hub', desc: 'AI Automation · Matter', price: 22000, category: 'home', badge: 'SMART', img: 'https://images.unsplash.com/photo-1543512214-318c7553f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Display": "8\" Touch", "Hub": "Matter/Zigbee", "Audio": "Dolby Audio", "Control": "Voice/App" } },
+    { name: 'Sony WH-1000XM5', desc: 'Spatial Audio · ANC', price: 45000, category: 'phones', badge: 'AUDIO', img: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', specs: { "Type": "Over-ear", "ANC": "Industry-leading", "Battery": "30 hours", "Connectivity": "Bluetooth 5.2" } }
 ];
 
 const faqData = [
     { q: "Where is Plugged In Picks located?", a: "We are a premium online-only tech store operating out of Nairobi, Kenya. We deliver nationwide directly to your doorstep." },
     { q: "How long does delivery take?", a: "Deliveries within Nairobi take 24-48 hours. Nationwide deliveries typically take 2-4 business days depending on your location." },
     { q: "Are your products genuine?", a: "100% authentic. We source directly from authorized distributors and brand partners. Every device comes with a verifiable warranty." },
-    { q: "What payment methods do you accept?", a: "We accept M-Pesa, all major credit/debit cards, and bank transfers. Cash on delivery is also available within Nairobi." },
+    { q: "What payment methods do you accept?", a: "We accept M-Pesa, all major credit/debit cards (Visa, Mastercard), and bank transfers. Cash on delivery is also available within Nairobi." },
     { q: "Do you offer tech support?", a: "Yes! Reach out to us via WhatsApp at +254112271833 for instant tech support, setup assistance, or product inquiries." },
     { q: "What is your return policy?", a: "We offer a 7-day return window for unused, unopened items in their original packaging. Customized bundles are final sale unless defective." }
 ];
 
 // ============================================
-// 2. LOADER (Extended Duration)
+// 1.5 CURRENCY STATE
+// ============================================
+let currentCurrency = 'KES';
+const exchangeRate = 1 / 130; // 1 KES = 0.0077 USD approx
+
+function formatPrice(priceKES) {
+    if (currentCurrency === 'USD') {
+        return `$${Math.round(priceKES * exchangeRate).toLocaleString()}`;
+    }
+    return `KSh ${priceKES.toLocaleString()}`;
+}
+
+function updateAllPrices() {
+    document.querySelectorAll('[data-price-kes]').forEach(el => {
+        const price = parseInt(el.dataset.priceKes);
+        el.textContent = formatPrice(price);
+    });
+}
+
+// ============================================
+// 2. LOADER
 // ============================================
 (function initLoader() {
     const loader = document.getElementById('loader');
@@ -47,20 +102,21 @@ const faqData = [
     
     let current = 0;
     const interval = setInterval(() => {
-        current += Math.random() * 8 + 2; // Slower increment
+        current += Math.random() * 8 + 2;
         if (current >= 100) {
             current = 100;
             clearInterval(interval);
-            setTimeout(() => { // Extended delay before fade out
+            setTimeout(() => {
                 loader.classList.add('loaded');
                 document.documentElement.style.overflow = '';
                 triggerPageReveals(document.getElementById('page-home'));
-                startCountUp();
+                const heroStats = document.getElementById('heroStats');
+                if (heroStats) statsObserver.observe(heroStats);
             }, 800);
         }
         progress.style.width = current + '%';
         percent.textContent = Math.floor(current) + '%';
-    }, 120); // Slower interval
+    }, 120);
 })();
 
 // ============================================
@@ -171,6 +227,16 @@ function triggerPageReveals(pageElement) {
             document.body.classList.remove('scroll-locked');
         }
     });
+
+    document.querySelectorAll('.currency-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.querySelectorAll('.currency-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCurrency = btn.dataset.currency;
+            updateAllPrices();
+        });
+    });
 })();
 
 // ============================================
@@ -194,6 +260,15 @@ const revealObserver = new IntersectionObserver((entries) => {
         }
     });
 }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            startCountUp();
+            statsObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
 
 (function initParallax() {
     const parallaxElements = document.querySelectorAll('[data-parallax]');
@@ -225,6 +300,8 @@ const revealObserver = new IntersectionObserver((entries) => {
 function startCountUp() {
     const counters = document.querySelectorAll('[data-count]');
     counters.forEach(counter => {
+        if (counter.dataset.counted === 'true') return;
+        
         const target = parseInt(counter.dataset.count);
         const suffix = counter.dataset.suffix || '';
         const duration = 2000;
@@ -239,6 +316,7 @@ function startCountUp() {
             counter.textContent = current.toLocaleString() + (ratio === 1 ? suffix : '');
             
             if (ratio < 1) requestAnimationFrame(update);
+            else counter.dataset.counted = 'true';
         }
         requestAnimationFrame(update);
     });
@@ -267,7 +345,7 @@ function startCountUp() {
         svg.style.animationDuration = (Math.random() * 10 + 15) + 's';
         
         const isAccent = Math.random() > 0.5;
-        const fill = isAccent ? 'rgba(0,85,255,0.08)' : 'rgba(255,204,0,0.06)';
+        const fill = isAccent ? 'rgba(0,85,255,0.05)' : 'rgba(255,204,0,0.05)';
         const shape = shapes[Math.floor(Math.random() * shapes.length)].replace('COLOR', fill);
         
         svg.innerHTML = shape;
@@ -301,12 +379,12 @@ function startCountUp() {
                     <span class="slide-tag">${product.tag}</span>
                     <h3 class="slide-name">${product.name}</h3>
                     <p class="slide-desc">${product.desc}</p>
-                    <span class="slide-price">${product.price}</span>
+                    <span class="slide-price" data-price-kes="${product.price}">${formatPrice(product.price)}</span>
                 </div>
             </div>
         `;
         
-        slide.addEventListener('click', () => goToSlide(i));
+        slide.addEventListener('click', () => openModal(product));
         track.appendChild(slide);
         
         const dot = document.createElement('button');
@@ -444,7 +522,7 @@ function startCountUp() {
         updatePreview();
     }
     
-    setStorage(33); // Initial 256GB
+    setStorage(33);
     
     function handleSliderMove(clientX) {
         const rect = sliderTrack.getBoundingClientRect();
@@ -496,7 +574,10 @@ function startCountUp() {
         const gripPrice = state.grip === 'Pro' ? 2000 : (state.grip === 'Ultimate' ? 5000 : 0);
         const totalPrice = storagePrice + gripPrice;
         
-        document.getElementById('previewPrice').textContent = `KSh ${totalPrice.toLocaleString()}`;
+        const previewPriceEl = document.getElementById('previewPrice');
+        previewPriceEl.textContent = formatPrice(totalPrice);
+        previewPriceEl.dataset.priceKes = totalPrice;
+        
         document.getElementById('previewSpec').textContent = 
             `${state.materialName} · ${storageLabels[storageIndex]} · ${state.grip} Warranty`;
     }
@@ -521,7 +602,7 @@ function startCountUp() {
 })();
 
 // ============================================
-// 11. SHOP GRID
+// 11. SHOP GRID & MODAL
 // ============================================
 (function initShop() {
     const grid = document.getElementById('shopGrid');
@@ -540,28 +621,34 @@ function startCountUp() {
                     <div class="product-visual">
                         <img src="${product.img}" alt="${product.name}" class="product-img">
                         <span class="product-badge">${product.badge}</span>
+                        <button class="product-details-btn" data-cursor="hover">View Details</button>
                     </div>
                     <div class="product-info">
                         <h3 class="product-name">${product.name}</h3>
                         <p class="product-desc">${product.desc}</p>
                         <div class="product-footer">
-                            <span class="product-price">KSh ${product.price.toLocaleString()}</span>
-                            <button class="product-add" data-cursor="hover" aria-label="Add ${product.name} to cart" data-product="${product.name}" data-price="${product.price}" data-desc="${product.desc}" data-img="${product.img}">
+                            <span class="product-price" data-price-kes="${product.price}">${formatPrice(product.price)}</span>
+                            <button class="product-add" data-cursor="hover" aria-label="Add ${product.name} to cart" data-index="${i}">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                             </button>
                         </div>
                     </div>
                 `;
                 
-                const addBtn = card.querySelector('.product-add');
-                addBtn.addEventListener('click', (e) => {
+                card.querySelector('.product-details-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openModal(product);
+                });
+                card.querySelector('.product-visual').addEventListener('click', () => openModal(product));
+
+                card.querySelector('.product-add').addEventListener('click', (e) => {
                     e.stopPropagation();
                     addToCart({
-                        name: addBtn.dataset.product,
-                        spec: addBtn.dataset.desc,
+                        name: product.name,
+                        spec: product.desc,
                         engraving: 'None',
-                        price: parseFloat(addBtn.dataset.price),
-                        img: addBtn.dataset.img
+                        price: product.price,
+                        img: product.img
                     });
                 });
                 
@@ -581,6 +668,70 @@ function startCountUp() {
         });
     });
 })();
+
+// ============================================
+// 11.5 PRODUCT MODAL
+// ============================================
+(function initModal() {
+    const overlay = document.getElementById('modalOverlay');
+    const closeBtn = document.getElementById('modalClose');
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('active')) closeModal();
+    });
+})();
+
+function openModal(product) {
+    const overlay = document.getElementById('modalOverlay');
+    document.getElementById('modalImg').src = product.img;
+    document.getElementById('modalBadge').textContent = product.badge || 'FEATURED';
+    document.getElementById('modalTitle').textContent = product.name;
+    document.getElementById('modalDesc').textContent = product.desc;
+    
+    const specsContainer = document.getElementById('modalSpecs');
+    specsContainer.innerHTML = '';
+    if (product.specs) {
+        for (const [key, value] of Object.entries(product.specs)) {
+            specsContainer.innerHTML += `
+                <div class="modal-spec-row">
+                    <span class="modal-spec-label">${key}</span>
+                    <span class="modal-spec-val">${value}</span>
+                </div>
+            `;
+        }
+    }
+
+    const priceEl = document.getElementById('modalPrice');
+    priceEl.textContent = formatPrice(product.price);
+    priceEl.dataset.priceKes = product.price;
+
+    const modalAddBtn = document.getElementById('modalAddBtn');
+    const newBtn = modalAddBtn.cloneNode(true);
+    modalAddBtn.parentNode.replaceChild(newBtn, modalAddBtn);
+    newBtn.addEventListener('click', () => {
+        addToCart({
+            name: product.name,
+            spec: product.desc,
+            engraving: 'None',
+            price: product.price,
+            img: product.img
+        });
+        closeModal();
+    });
+
+    overlay.classList.add('active');
+    document.body.classList.add('scroll-locked');
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.classList.remove('scroll-locked');
+}
 
 // ============================================
 // 12. FAQ ACCORDION
@@ -699,15 +850,16 @@ function updateCart() {
     
     if (count === 0) {
         cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.<br>Time to upgrade.</p>';
-        cartTotal.textContent = 'KSh 0';
+        cartTotal.textContent = formatPrice(0);
+        cartTotal.dataset.priceKes = 0;
         return;
     }
     
-    let total = 0;
+    let totalKES = 0;
     cartItems.innerHTML = '';
     
     cart.forEach((item, i) => {
-        total += item.price;
+        totalKES += item.price;
         
         const el = document.createElement('div');
         el.className = 'cart-item';
@@ -720,7 +872,7 @@ function updateCart() {
                 <div class="cart-item-spec">${item.spec}</div>
                 ${item.engraving && item.engraving !== 'None' ? `<div class="cart-item-spec">Note: ${item.engraving}</div>` : ''}
                 <div class="cart-item-bottom">
-                    <span class="cart-item-price">KSh ${item.price.toLocaleString()}</span>
+                    <span class="cart-item-price" data-price-kes="${item.price}">${formatPrice(item.price)}</span>
                     <button class="cart-item-remove" data-cursor="hover" data-index="${i}">Remove</button>
                 </div>
             </div>
@@ -730,7 +882,8 @@ function updateCart() {
         cartItems.appendChild(el);
     });
     
-    cartTotal.textContent = `KSh ${total.toLocaleString()}`;
+    cartTotal.textContent = formatPrice(totalKES);
+    cartTotal.dataset.priceKes = totalKES;
 }
 
 function showToast(message) {
@@ -774,7 +927,8 @@ function showToast(message) {
             showToast('Your cart is empty. Add a device first!');
             return;
         }
-        showToast(`Checkout initiated! Total: KSh ${cart.reduce((s, i) => s + i.price, 0).toLocaleString()}`);
+        const totalKES = cart.reduce((s, i) => s + i.price, 0);
+        showToast(`Checkout initiated! Total: ${formatPrice(totalKES)}`);
     });
 })();
 
@@ -819,5 +973,5 @@ function showToast(message) {
 // CONSOLE SIGNATURE
 // ============================================
 console.log('%cPLUGGED IN PICKS', 'font-size: 24px; font-weight: bold; background: linear-gradient(135deg, #0055ff, #ffcc00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding: 8px;');
-console.log('%cEngineered for the future — Dw33pY', 'color: #ffcc00; font-size: 12px;');
-console.log('%chttps://dw33py.netlify.app', 'color: #6b7a99; font-size: 11px;');
+console.log('%cEngineered for the future — Dw33pY', 'color: #0055ff; font-size: 12px;');
+console.log('%chttps://dw33py.netlify.app', 'color: #888; font-size: 11px;');
